@@ -19,7 +19,7 @@ in
       (lib.hiPrio themePackages.catppuccinTheme)
       catppuccinWallpaper
       pkgs.catppuccin-cursors.mochaDark
-      (lib.hiPrio themePackages.papirusIconTheme)
+      (lib.hiPrio themePackages.colloidIconTheme)
     ];
 
     programs.dconf.profiles.user.databases = (dconf.mkLockedDatabases {
@@ -27,7 +27,7 @@ in
         color-scheme = "prefer-dark";
         cursor-theme = "catppuccin-mocha-dark-cursors";
         gtk-theme = shellThemeName;
-        icon-theme = "Papirus-Dark";
+        icon-theme = "Colloid-Purple-Catppuccin-Dark";
       };
 
       "org/gnome/desktop/background" = {

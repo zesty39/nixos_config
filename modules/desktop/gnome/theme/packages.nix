@@ -15,13 +15,14 @@ let
     cp -r ${catppuccinGtk}/share "$out/"
     chmod -R u+w "$out"
     cat ${./resources/gdm-login.css} >> "$out/share/themes/${shellThemeName}/gnome-shell/gnome-shell.css"
+    cat ${./resources/gtk4-alert-dialog.css} >> "$out/share/themes/${shellThemeName}/gtk-4.0/gtk.css"
   '';
 
-  papirusIconTheme = pkgs.catppuccin-papirus-folders.override {
-    flavor = "mocha";
-    accent = "mauve";
+  colloidIconTheme = pkgs.colloid-icon-theme.override {
+    schemeVariants = [ "catppuccin" ];
+    colorVariants = [ "purple" ];
   };
 in
 {
-  inherit catppuccinTheme papirusIconTheme shellThemeName;
+  inherit catppuccinTheme colloidIconTheme shellThemeName;
 }

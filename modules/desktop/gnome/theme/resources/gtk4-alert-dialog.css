@@ -1,0 +1,26 @@
+
+/* GTK_THEME bypasses the libadwaita stylesheet. */
+dialog-host > dialog.alert {
+  background: none;
+}
+
+dialog.alert floating-sheet > dimming {
+  background-color: rgba(0, 0, 0, 0.45);
+}
+
+dialog.alert floating-sheet > sheet {
+  background-color: @theme_base_color;
+  border-radius: 18px;
+  outline: 1px solid @borders;
+  outline-offset: -1px;
+}
+
+dialog.alert .message-area {
+  padding: 24px 24px 8px;
+  border-spacing: 10px;
+}
+
+dialog.alert .response-area {
+  padding: 10px 24px 24px;
+  border-spacing: 12px;
+}

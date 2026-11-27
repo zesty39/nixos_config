@@ -79,6 +79,7 @@ in
           "caffeine@patapon.info"
           "advanced-media-controller@sanjai.com"
           "top-bar-organizer@julian.gse.jsts.xyz"
+          pkgs.gnomeExtensions.custom-command-toggle.extensionUuid
         ] ++ map (extension: extension.extensionUuid) config.desktop.gnome.extraExtensions;
       };
     };

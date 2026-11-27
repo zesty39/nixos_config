@@ -25,6 +25,9 @@ let
 in
 {
   config = lib.mkIf (config.desktop.gnome.enabled) {
+    programs.ydotool.enable = true;
+    users.users.${targetUser}.extraGroups = [ config.programs.ydotool.group ];
+
     services.xserver.xkb = {
       layout = "us";
       options = "ctrl:nocaps";

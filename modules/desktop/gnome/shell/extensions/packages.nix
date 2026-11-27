@@ -14,6 +14,7 @@ let
     caffeine
     advanced-media-controller
     top-bar-organizer
+    custom-command-toggle
   ] ++ extraExtensions;
 
   schemaPackage = pkgs.runCommand "gnome-extension-gsettings-schemas"
