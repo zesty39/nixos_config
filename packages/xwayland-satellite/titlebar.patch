@@ -1,0 +1,79 @@
+--- a/src/server/decoration.rs
++++ b/src/server/decoration.rs
+@@ -55,7 +55,7 @@
+ }
+ 
+ impl DecorationsDataSatellite {
+-    pub const TITLEBAR_HEIGHT: i32 = 25;
++    pub const TITLEBAR_HEIGHT: i32 = 36;
+ 
+     pub fn try_new(
+         state: &InnerServerState<impl X11Selection>,
+@@ -173,7 +173,7 @@
+ 
+         // Draw the bar and its components
+         let mut bar = Pixmap::new(drawn_width as u32, drawn_height as u32).unwrap();
+-        bar.fill(Color::WHITE);
++        bar.fill(Color::from_rgba8(0x1e, 0x1e, 0x2e, 255));
+ 
+         if let Some(title) = title {
+             bar.draw_pixmap(
+@@ -204,7 +204,7 @@
+                 Self::TITLEBAR_HEIGHT as f32,
+             )
+             .unwrap(),
+-            hovered: false,
++            hovered: self.x_data.hovered,
+         };
+ 
+         self.pixmap = bar;
+@@ -254,9 +254,9 @@
+ 
+         let last_title_rect = std::mem::replace(&mut self.title_rect, new_title_rect);
+ 
+-        // Clear last title with white
++        // Clear last title with the titlebar background
+         let mut paint = Paint::default();
+-        paint.set_color(Color::WHITE);
++        paint.set_color(Color::from_rgba8(0x1e, 0x1e, 0x2e, 255));
+         self.pixmap
+             .fill_rect(last_title_rect, &paint, Transform::identity(), None);
+ 
+@@ -350,12 +350,12 @@
+ fn x_pixmap(bar_height: u32, scale: f32, hovered: bool) -> Pixmap {
+     let mut x = Pixmap::new(bar_height, bar_height).unwrap();
+     if hovered {
+-        x.fill(Color::from_rgba(1.0, 0.0, 0.0, 0.8).unwrap());
++        x.fill(Color::from_rgba8(0x60, 0x3c, 0x50, 255));
+     } else {
+-        x.fill(Color::WHITE);
++        x.fill(Color::from_rgba8(0x1e, 0x1e, 0x2e, 255));
+     }
+     let size = x.width() as f32;
+-    let margin = 8.4 * scale;
++    let margin = 13.0 * scale;
+ 
+     let mut line = PathBuilder::new();
+     line.move_to(margin, margin);
+@@ -363,9 +363,11 @@
+     line.move_to(size - margin, margin);
+     line.line_to(margin, size - margin);
+     let line = line.finish().unwrap();
++    let mut paint = Paint::default();
++    paint.set_color_rgba8(0xef, 0xf1, 0xf5, 255);
+     x.stroke_path(
+         &line,
+-        &Default::default(),
++        &paint,
+         &Stroke {
+             width: scale + 0.5,
+             ..Default::default()
+@@ -400,7 +402,7 @@
+                     ((bounds.min.x as u32 + x) + (bounds.min.y as u32 + y) * width) as usize;
+ 
+                 data[pixel_idx] =
+-                    ColorU8::from_rgba(0, 0, 0, (coverage * 255.0) as u8).premultiply();
++                    ColorU8::from_rgba(0xef, 0xf1, 0xf5, (coverage * 255.0) as u8).premultiply();
+             });
+         }
+     }
