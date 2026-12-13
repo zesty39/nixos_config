@@ -5,6 +5,7 @@
       settings.main = {
         font = "Hack Nerd Font Mono:size=12";
         pad = "16x12 center";
+        selection-target = "both";
       };
       settings.cursor = {
         style = "underline";
