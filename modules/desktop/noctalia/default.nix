@@ -2,11 +2,34 @@
   config,
   inputs,
   lib,
+  pkgs,
   ...
 }:
 
 {
-  imports = [ ./greeter.nix ];
+  imports = [
+    ./greeter.nix
+    ./mihomo-control.nix
+    ./phone-connect.nix
+  ];
+
+  system.checks = [
+    (
+      let
+        home = config.home-manager.users.zesty;
+        configFile = home.xdg.configFile."noctalia/config.toml".source;
+      in
+      pkgs.runCommand "validate-noctalia-config" { } ''
+        export HOME="$TMPDIR"
+        # Noctalia exits successfully even when it skips invalid settings.
+        set -o pipefail
+        ${lib.getExe home.programs.noctalia.package} config validate ${configFile} | tee "$out"
+        if grep -q '^WARN[[:space:]]' "$out"; then
+          exit 1
+        fi
+      ''
+    )
+  ];
 
   home-manager.users.zesty = {
     imports = [ inputs.noctalia.homeModules.default ];
@@ -16,6 +39,15 @@
       customPalettes."Catppuccin-Mocha-Mauve" = import ./palette.nix;
 
       settings = {
+        plugins.source = [
+          {
+            name = "community";
+            kind = "path";
+            location = "${pkgs.local.noctalia-plugins}";
+            enabled = true;
+          }
+        ];
+
         shell.polkit_agent = true;
         shell.panel.open_near_click_control_center = true;
         keybinds = {

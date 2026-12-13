@@ -20,6 +20,7 @@
     "media"
     "tray"
     "notifications"
+    "mihomo-control"
     "network"
     "volume"
     "battery"
