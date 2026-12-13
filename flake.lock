@@ -209,6 +209,7 @@
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "spicetify": "spicetify",
+        "vocotype": "vocotype",
         "zen-browser": "zen-browser"
       }
     },
@@ -262,6 +263,26 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "vocotype": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796838109,
+        "narHash": "sha256-9o18s3mKvs2MW4OqKxpX9Ak3ayxnTTi2hhkUMFCNwXQ=",
+        "owner": "LeonardNJU",
+        "repo": "VocoType-linux",
+        "rev": "0d29505106c94c4c62ac36929e7fe1c30e2d8225",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LeonardNJU",
+        "repo": "VocoType-linux",
         "type": "github"
       }
     },

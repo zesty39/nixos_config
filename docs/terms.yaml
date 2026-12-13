@@ -1,0 +1,115 @@
+# VoCoType 用户词典。仅将明确的误识别写入 aliases，避免误改日常用语。
+terms:
+  # NixOS
+  - canonical: NixOS
+    aliases: [nixos, nix os, nix o s, 尼克斯OS, 尼克斯 OS]
+    hotwords: [nix, os]
+
+  - canonical: nixpkgs
+    aliases: [nixpkgs, nix pkgs, nix p k g s]
+
+  - canonical: Home Manager
+    aliases: [home manager, homemanager]
+    hotwords: [home, manager]
+
+  - canonical: flake.nix
+    aliases: [flake.nix, flake dot nix, flake点nix, flake 点 nix]
+    hotwords: [flake]
+
+  - canonical: flake.lock
+    aliases: [flake.lock, flake dot lock, flake点lock, flake 点 lock]
+
+  - canonical: nixos-rebuild
+    aliases: [nixos-rebuild, nixos rebuild, nix os rebuild]
+
+  - canonical: gti13-ultra
+    aliases: [gti13-ultra, gti13 ultra, gti 13 ultra, g t i 13 ultra]
+
+  - canonical: xps13
+    aliases: [xps13, xps 13, x p s 13]
+
+  # 桌面与输入法
+  - canonical: Niri
+    aliases: [niri, ni ri]
+
+  - canonical: Noctalia
+    aliases: [noctalia, noctlia, noc talia]
+
+  - canonical: Wayland
+    aliases: [wayland, way land]
+    hotwords: [wayland]
+
+  - canonical: Fcitx5
+    aliases: [fcitx5, fcitx 5, fcitx五, f c i t x 5, f c i t x 五]
+
+  - canonical: Rime
+    aliases: [rime]
+    hotwords: [rime]
+
+  - canonical: 雾凇拼音
+    aliases: [雾松拼音, 雾淞拼音, 吴松拼音]
+
+  - canonical: VoCoType
+    aliases: [vocotype, voco type, vo co type]
+
+  - canonical: FunASR
+    aliases: [funasr, fun asr, fun a s r]
+
+  - canonical: Paraformer
+    aliases: [paraformer, para former, 帕拉福摩]
+
+  - canonical: PipeWire
+    aliases: [pipewire, pipe wire]
+
+  - canonical: WirePlumber
+    aliases: [wireplumber, wire plumber]
+
+  - canonical: ALSA
+    aliases: [alsa, a l s a]
+
+  # 开发工具
+  - canonical: Codex
+    aliases: [codex, 考德克斯]
+    hotwords: [codex]
+
+  - canonical: Codex CLI
+    aliases: [codex cli, codex c l i, 考德克斯 CLI]
+    hotwords: [cli]
+
+  - canonical: OpenAI
+    aliases: [openai, open ai, open a i]
+
+  - canonical: ChatGPT
+    aliases: [chatgpt, chat gpt, chat g p t]
+
+  - canonical: Claude Code
+    aliases: [claude code, 克劳德 code]
+    hotwords: [claude]
+
+  - canonical: GitHub
+    aliases: [github, git hub]
+    hotwords: [github]
+
+  - canonical: Neovim
+    aliases: [neovim, neo vim]
+
+  - canonical: Obsidian
+    aliases: [obsidian]
+    hotwords: [obsidian]
+
+  - canonical: Markdown
+    aliases: [markdown]
+    hotwords: [markdown]
+
+  - canonical: README.md
+    aliases: [readme.md, readme点md, readme dot md, read me dot md]
+
+  - canonical: AGENTS.md
+    aliases: [agents.md, agents点md, agents dot md]
+
+  - canonical: terms.yaml
+    aliases: [terms.yaml, terms点yaml, terms dot yaml]
+
+  - canonical: API
+    aliases: [api, a p i]
+    hotwords: [api]

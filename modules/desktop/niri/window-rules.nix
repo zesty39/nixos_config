@@ -15,6 +15,7 @@
   {
     matches = [
       { app-id = "^org\\.kde\\.kdeconnect(\\..+)?$"; }
+      { app-id = "^vocotype-settings$"; }
       {
         app-id = "^(zen-beta|firefox)$";
         title = "^(Library|我的足迹|Picture-in-Picture|画中画)$";

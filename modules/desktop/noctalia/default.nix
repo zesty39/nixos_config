@@ -109,13 +109,20 @@
           };
         };
 
+        plugins.enabled = [ "yocraft/custom-shortcut" ];
+        plugin_settings."yocraft/custom-shortcut" = {
+          label = "VoCoType";
+          icon = "microphone";
+          onclick_cmd = lib.getExe pkgs.local.vocotype;
+        };
+
         control_center.shortcuts = map (type: { inherit type; }) [
           "wifi"
           "bluetooth"
           "caffeine"
           "icefish/phone-connect:tile"
           "clipboard"
-          "system"
+          "yocraft/custom-shortcut:shortcut"
         ];
 
         dock = import ./dock.nix {

@@ -8,6 +8,15 @@
 let
   extraOutputs = config.hardware.audio.extraOutputs;
 
+  pipewire = config.services.pipewire.package;
+  # Codex bundles ALSA without NixOS support for the multi-architecture "libs" field.
+  codexAlsaConfig = pkgs.writeText "codex-alsa.conf" ''
+    pcm_type.pipewire { lib "${pipewire}/lib/alsa-lib/libasound_module_pcm_pipewire.so" }
+    ctl_type.pipewire { lib "${pipewire}/lib/alsa-lib/libasound_module_ctl_pipewire.so" }
+    <${pipewire}/share/alsa/alsa.conf.d/50-pipewire.conf>
+    <${pipewire}/share/alsa/alsa.conf.d/99-pipewire-default.conf>
+  '';
+
   multiOutputRule =
     device: outputs:
     let
@@ -48,6 +57,14 @@ in
 
   config = {
     security.rtkit.enable = true;
+
+    # The voice helper clears ALSA_CONFIG_PATH and looks in the standard FHS location.
+    # Keep the link stable across generations and leave existing files untouched.
+    environment.etc."alsa/codex-alsa.conf".source = codexAlsaConfig;
+    systemd.tmpfiles.rules = [
+      "L /usr/share/alsa/alsa.conf - - - - /etc/alsa/codex-alsa.conf"
+    ];
+
     services.pipewire.wireplumber.extraConfig."51-multi-output" = lib.mkIf (extraOutputs != { }) {
       "monitor.alsa.rules" = lib.mapAttrsToList multiOutputRule extraOutputs;
     };
