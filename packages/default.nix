@@ -13,7 +13,6 @@ in
   obsidian-catppuccin = callPackage ./obsidian/catppuccin.nix { };
   switch-current = hostTool "switch-current";
   uucp = callPackage ./uucp { };
-  vocotype = callPackage ./vocotype { inherit vocotype; };
-  vocotype-models = callPackage ./vocotype/models.nix { inherit vocotype; };
+  inherit vocotype;
   xwayland-satellite = callPackage ./xwayland-satellite { };
 }

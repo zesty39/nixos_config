@@ -57,11 +57,6 @@ in
   programs.ydotool.enable = true;
   users.users.zesty.extraGroups = [ config.programs.ydotool.group ];
 
-  home-manager.users.zesty.home.file.".cache/modelscope/hub/models" = {
-    source = pkgs.local.vocotype-models;
-    recursive = true;
-  };
-
   home-manager.users.zesty.xdg.dataFile = {
     "fcitx5/rime/default.custom.yaml".text = builtins.toJSON {
       patch = {
