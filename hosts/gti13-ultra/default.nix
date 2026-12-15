@@ -1,3 +1,5 @@
+{ pkgs, ... }:
+
 let
   hdmi = "HDMI-A-1";
   displayPort = "DP-2";
@@ -12,6 +14,11 @@ in
 
   networking.hostName = "GTi13-Ultra";
   boot.initrd.kernelModules = [ "i915" ];
+
+  services.llama-cpp.settings = {
+    alias = "Qwen/Qwen3.5-4B";
+    model = "${pkgs.local.qwen3_5-4b}";
+  };
 
   hardware.audio.extraOutputs."alsa_card.pci-0000_00_1f.3" = [
     "hdmi-stereo"

@@ -2,6 +2,7 @@
 
 let
   hostTool = name: callPackage ./host-tools { inherit name; };
+  llmModels = callPackage ./llm-models { };
 in
 {
   animeko = callPackage ./animeko { };
@@ -13,6 +14,11 @@ in
   obsidian-catppuccin = callPackage ./obsidian/catppuccin.nix { };
   switch-current = hostTool "switch-current";
   uucp = callPackage ./uucp { };
+  inherit (llmModels)
+    qwen3_5-0_8b
+    qwen3_5-2b
+    qwen3_5-4b
+    ;
   inherit vocotype;
   xwayland-satellite = callPackage ./xwayland-satellite { };
 }
