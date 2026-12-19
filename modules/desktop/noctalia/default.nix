@@ -48,6 +48,19 @@
           }
         ];
 
+        idle.behavior = {
+          lock = {
+            enabled = true;
+            action = "lock";
+            timeout = 600.0;
+          };
+          screen-off = {
+            enabled = true;
+            action = "screen_off";
+            timeout = 900.0;
+          };
+        };
+
         shell.polkit_agent = true;
         shell.panel.open_near_click_control_center = true;
         keybinds = {
