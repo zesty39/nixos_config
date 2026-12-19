@@ -1,5 +1,3 @@
-{ pkgs, ... }:
-
 {
   imports = [
     ./hardware-configuration.nix
@@ -12,6 +10,7 @@
   networking.hostName = "XPS13";
   services.llama-cpp.settings = {
     alias = "Qwen/Qwen3.5-0.8B";
-    model = "${pkgs.local.qwen3_5-0_8b}";
+    hf-repo = "unsloth/Qwen3.5-0.8B-GGUF";
+    hf-file = "Qwen3.5-0.8B-Q8_0.gguf";
   };
 }

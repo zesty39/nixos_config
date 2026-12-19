@@ -209,8 +209,29 @@
         "noctalia": "noctalia",
         "noctalia-greeter": "noctalia-greeter",
         "spicetify": "spicetify",
-        "vocotype": "vocotype",
+        "vinput": "vinput",
         "zen-browser": "zen-browser"
+      }
+    },
+    "sherpa-onnx": {
+      "inputs": {
+        "nixpkgs": [
+          "vinput",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795533853,
+        "narHash": "sha256-fT5AedBBP3qo8UxZvEpWZWLGOz7BLDhfN4k6fnQpYj8=",
+        "owner": "vinput-universe",
+        "repo": "sherpa-onnx-flake",
+        "rev": "65b31cdeff5310909f9f25125dbad8afd5bb318b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vinput-universe",
+        "repo": "sherpa-onnx-flake",
+        "type": "github"
       }
     },
     "spicetify": {
@@ -266,23 +287,24 @@
         "type": "github"
       }
     },
-    "vocotype": {
+    "vinput": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "sherpa-onnx": "sherpa-onnx"
       },
       "locked": {
-        "lastModified": 1796838109,
-        "narHash": "sha256-9o18s3mKvs2MW4OqKxpX9Ak3ayxnTTi2hhkUMFCNwXQ=",
-        "owner": "LeonardNJU",
-        "repo": "VocoType-linux",
-        "rev": "0d29505106c94c4c62ac36929e7fe1c30e2d8225",
+        "lastModified": 1797444955,
+        "narHash": "sha256-d/lXuF/grlwIBEUj13tyOTpgJLYgMT0mbf1qMWj+mlc=",
+        "owner": "vinput-universe",
+        "repo": "vinput",
+        "rev": "1aa52df8510e5d14d98500c0dc1b8f50c21ce0f9",
         "type": "github"
       },
       "original": {
-        "owner": "LeonardNJU",
-        "repo": "VocoType-linux",
+        "owner": "vinput-universe",
+        "repo": "vinput",
         "type": "github"
       }
     },

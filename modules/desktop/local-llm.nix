@@ -8,6 +8,7 @@
       parallel = 1;
       threads = 6;
       reasoning = "off";
+      no-mmproj = true;
       no-webui = true;
     };
   };

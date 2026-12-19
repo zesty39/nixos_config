@@ -111,9 +111,9 @@
 
         plugins.enabled = [ "yocraft/custom-shortcut" ];
         plugin_settings."yocraft/custom-shortcut" = {
-          label = "VoCoType";
+          label = "Vinput";
           icon = "microphone";
-          onclick_cmd = lib.getExe pkgs.local.vocotype;
+          onclick_cmd = lib.getExe' pkgs.local.fcitx5-vinput "vinput-gui";
         };
 
         control_center.shortcuts = map (type: { inherit type; }) [

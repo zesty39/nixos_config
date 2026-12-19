@@ -4,8 +4,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs";
 
-    vocotype = {
-      url = "github:LeonardNJU/VocoType-linux";
+    vinput = {
+      url = "github:vinput-universe/vinput";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
@@ -52,7 +52,7 @@
       overlay = final: _: {
         local = import ./packages {
           inherit (final) callPackage;
-          vocotype = inputs.vocotype.packages.${final.stdenv.hostPlatform.system}.vocotype-fcitx5;
+          vinput = inputs.vinput.packages.${final.stdenv.hostPlatform.system}.fcitx5-vinput;
         };
       };
       pkgs = inputs.nixpkgs.legacyPackages.${system}.extend overlay;

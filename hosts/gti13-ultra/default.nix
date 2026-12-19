@@ -1,5 +1,3 @@
-{ pkgs, ... }:
-
 let
   hdmi = "HDMI-A-1";
   displayPort = "DP-2";
@@ -17,7 +15,8 @@ in
 
   services.llama-cpp.settings = {
     alias = "Qwen/Qwen3.5-4B";
-    model = "${pkgs.local.qwen3_5-4b}";
+    hf-repo = "unsloth/Qwen3.5-4B-GGUF";
+    hf-file = "Qwen3.5-4B-Q4_K_M.gguf";
   };
 
   hardware.audio.extraOutputs."alsa_card.pci-0000_00_1f.3" = [
