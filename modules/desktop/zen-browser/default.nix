@@ -35,6 +35,8 @@ in
       policies = import ./policies.nix;
 
       profiles.default = {
+        spaceRouting.defaultExternalRoute = "most-recent-space";
+
         sessionStore.tabs = [
           (essential "1791690217885-3493abbc-a1b8-4ad7-a395-363b6d2d2630" "https://chatgpt.com/" "ChatGPT")
           (essential "1791702171770-317654a7-d4dc-40d0-9e14-c15069a27a70" "https://www.bilibili.com/"
