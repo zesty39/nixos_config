@@ -15,6 +15,7 @@
   {
     matches = [
       { title = "^Vinput Configuration$"; }
+      { title = "^\\[Tauri Dev\\]"; }
       { app-id = "^org\\.kde\\.kdeconnect(\\..+)?$"; }
       {
         app-id = "^(zen-beta|firefox)$";
