@@ -1,5 +1,20 @@
 { ... }:
 
+let
+  # Blink uses expression mappings. Return a motion only when neotab finds a target.
+  jumpPair = direction: {
+    __raw = ''
+      function()
+        if vim.fn.mode() ~= "i" then return end
+        local line = vim.api.nvim_get_current_line()
+        local target = require("neotab.tab").${direction}({ line }, { 1, vim.fn.col(".") - 1 })
+        if target then
+          return vim.keycode(("<Cmd>call cursor(0, %d)<CR>"):format(target.pos))
+        end
+      end
+    '';
+  };
+in
 {
   keymaps = [
     # Files and buffers
@@ -1433,11 +1448,13 @@
       "<Tab>" = [
         "select_next"
         "snippet_forward"
+        (jumpPair "out")
         "fallback"
       ];
       "<S-Tab>" = [
         "select_prev"
         "snippet_backward"
+        (jumpPair "reverse")
         "fallback"
       ];
     };

@@ -207,6 +207,14 @@
     }
   ];
 
+  plugins.neotab = {
+    enable = true;
+    # Blink owns both keys and handles completion and snippets first.
+    settings = {
+      tabkey = "";
+      reverse_key = "";
+    };
+  };
   plugins.nvim-autopairs = {
     enable = true;
     settings.check_ts = true;
