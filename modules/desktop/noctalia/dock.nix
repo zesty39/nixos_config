@@ -12,6 +12,7 @@
     "zen-beta"
     "dev.noctalia.luciole"
     "md.obsidian.Obsidian"
+    "org.kicad.kicad"
     "spotify"
   ]
   ++ lib.optional steamEnabled "steam"
