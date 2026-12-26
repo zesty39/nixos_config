@@ -9,6 +9,11 @@
   users.users.zesty.shell = pkgs.zsh;
 
   home-manager.users.zesty.programs = {
+    direnv = {
+      enable = true;
+      enableZshIntegration = true;
+    };
+
     zsh = {
       enable = true;
       defaultKeymap = "emacs";
