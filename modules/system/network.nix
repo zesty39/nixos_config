@@ -4,6 +4,12 @@
   networking.networkmanager.enable = true;
   users.users.zesty.extraGroups = [ "networkmanager" ];
 
+  services.tailscale = {
+    enable = true;
+    openFirewall = true;
+    extraSetFlags = [ "--operator=zesty" ];
+  };
+
   # Check IPv6 sources before application modules' global port allowances.
   networking.firewall.extraCommands = lib.mkIf config.networking.enableIPv6 ''
     ip6tables -w -N ipv6-inbound 2>/dev/null || ip6tables -w -F ipv6-inbound
