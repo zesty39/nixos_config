@@ -2,6 +2,7 @@
   imports = [
     ../modules/desktop/niri
     ../modules/desktop/noctalia
+    ../modules/desktop/lamco-rdp-server.nix
     ../modules/desktop/luciole.nix
     ../modules/desktop/foot.nix
     ../modules/desktop/input-method.nix

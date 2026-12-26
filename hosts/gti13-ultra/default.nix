@@ -13,6 +13,8 @@ in
   networking.hostName = "GTi13-Ultra";
   boot.initrd.kernelModules = [ "i915" ];
 
+  feature.desktop.rdp = true;
+
   services.llama-cpp.settings = {
     alias = "Qwen/Qwen3.5-4B";
     hf-repo = "unsloth/Qwen3.5-4B-GGUF";
