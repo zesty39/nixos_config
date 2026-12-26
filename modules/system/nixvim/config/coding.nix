@@ -10,6 +10,7 @@
     ./lsp/yaml.nix
     ./lsp/toml.nix
     ./lsp/typescript.nix
+    ./lsp/svelte.nix
     ./lsp/rust.nix
     ./lsp/cpp.nix
     ./lsp/markdown.nix
@@ -78,6 +79,7 @@
       tsx
       html
       css
+      svelte
       vim
       vimdoc
       regex
