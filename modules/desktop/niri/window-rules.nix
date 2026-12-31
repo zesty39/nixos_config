@@ -17,6 +17,8 @@
       { title = "^Vinput Configuration$"; }
       { title = "^\\[Tauri Dev\\]"; }
       { app-id = "^org\\.kde\\.kdeconnect(\\..+)?$"; }
+      { app-id = "(?i)^(org\\.gnome\\.)?zenity$"; }
+      { app-id = "^xdg-desktop-portal-gtk$"; }
       {
         app-id = "^(zen-beta|firefox)$";
         title = "^(Library|我的足迹|Picture-in-Picture|画中画)$";

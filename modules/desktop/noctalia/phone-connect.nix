@@ -7,6 +7,7 @@
     extraPackages = [
       config.programs.kdeconnect.package
       pkgs.glib
+      pkgs.zenity
     ];
     settings.plugins.enabled = [ "icefish/phone-connect" ];
   };
