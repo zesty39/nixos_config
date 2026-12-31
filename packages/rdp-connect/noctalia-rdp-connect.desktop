@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Remote Desktop Connection
-Comment=Open a remote desktop connection
-Exec=noctalia msg panel-open zesty/rdp-connect:panel
-Icon=preferences-desktop-remote-desktop
-Terminal=false
-Categories=Network;RemoteAccess;

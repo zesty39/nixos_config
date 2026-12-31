@@ -4,6 +4,8 @@
   networking.networkmanager.enable = true;
   users.users.zesty.extraGroups = [ "networkmanager" ];
 
+  services.openssh.enable = true;
+
   services.tailscale = {
     enable = true;
     openFirewall = true;

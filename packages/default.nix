@@ -10,7 +10,6 @@ in
   goodix53x5 = callPackage ./goodix53x5 { };
   mihomo = callPackage ./mihomo { };
   nix-temp-run = callPackage ./nix-temp-run { };
-  noctalia-rdp-connect = callPackage ./rdp-connect { };
   noctalia-plugins = callPackage ./noctalia/plugins.nix { };
   obsidian-catppuccin = callPackage ./obsidian/catppuccin.nix { };
   switch-current = hostTool "switch-current";
