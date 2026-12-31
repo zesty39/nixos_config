@@ -11,6 +11,7 @@
     ./greeter.nix
     ./mihomo-control.nix
     ./phone-connect.nix
+    ./rdp-connect.nix
   ];
 
   system.checks = [
