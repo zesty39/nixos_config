@@ -9,5 +9,6 @@
     ../modules/system/power.nix
     ../modules/system/bluetooth.nix
     ../modules/system/audio.nix
+    ../modules/system/distrobox.nix
   ];
 }

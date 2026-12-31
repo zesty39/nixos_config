@@ -12,6 +12,7 @@
     ../modules/desktop/zen-browser
     ../modules/desktop/spotify.nix
     ../modules/desktop/obsidian.nix
+    ../modules/desktop/kicad.nix
     ../modules/desktop/packages.nix
   ];
 }
