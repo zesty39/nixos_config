@@ -74,8 +74,8 @@ tun:
   interface-name: wlan0
   route-exclude-address:
     - 192.168.0.0/16
-    - 100.100.100.100/32
-    - fd7a:115c:a1e0::53/128
+    - 100.64.0.0/10
+    - fd7a:115c:a1e0::/48
   route-exclude-address-set:
     - fakeipfilter_domain
     - cn_domain
