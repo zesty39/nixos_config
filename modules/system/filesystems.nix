@@ -1,5 +1,6 @@
 {
   boot.tmp.useTmpfs = true;
+  zramSwap.enable = true;
 
   services.udisks2 = {
     enable = true;
