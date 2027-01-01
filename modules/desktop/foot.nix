@@ -7,6 +7,14 @@
         pad = "16x12 center";
         selection-target = "both";
       };
+      settings.url = {
+        launch = "xdg-open \${url}";
+        osc8-underline = "always";
+      };
+      settings.key-bindings = {
+        show-urls-launch = "Control+Shift+o";
+        show-urls-copy = "Control+Shift+y";
+      };
       settings.cursor = {
         style = "underline";
         blink = true;

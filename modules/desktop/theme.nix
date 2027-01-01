@@ -6,12 +6,11 @@ let
     accents = [ "mauve" ];
   };
   theme = {
-    name = "Catppuccin-GTK-Mauve-Dark-MB";
+    name = "Catppuccin-GTK-Mauve-Dark";
     package = pkgs.magnetic-catppuccin-gtk.override {
       accent = [ "mauve" ];
       shade = "dark";
       size = "standard";
-      tweaks = [ "macos" ];
     };
   };
 in
@@ -32,6 +31,8 @@ in
       enable = true;
       colorScheme = "dark";
       inherit theme;
+      gtk3.extraConfig.gtk-decoration-layout = ":close";
+      gtk4.extraConfig.gtk-decoration-layout = ":close";
       gtk4.theme = theme;
       iconTheme = {
         name = "Colloid-Purple-Catppuccin-Dark";
